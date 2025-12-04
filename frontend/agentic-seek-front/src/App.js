@@ -4,6 +4,7 @@ import axios from "axios";
 import "./App.css";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { ResizableLayout } from "./components/ResizableLayout";
+import { PresenceMode } from "./components/PresenceMode";
 import faviconPng from "./logo.png";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -19,6 +20,7 @@ function App() {
   const [isOnline, setIsOnline] = useState(false);
   const [status, setStatus] = useState("Agents ready");
   const [expandedReasoning, setExpandedReasoning] = useState(new Set());
+  const [presenceModeActive, setPresenceModeActive] = useState(false);
   const messagesEndRef = useRef(null);
 
   const fetchLatestAnswer = useCallback(async () => {
@@ -222,6 +224,49 @@ function App() {
           </div>
         </div>
         <div className="header-actions">
+          <button
+            className={`presence-toggle ${presenceModeActive ? "active" : ""}`}
+            onClick={() => setPresenceModeActive(!presenceModeActive)}
+            aria-label={
+              presenceModeActive
+                ? "Disable presence mode"
+                : "Enable presence mode"
+            }
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"
+                stroke="currentColor"
+                strokeWidth="2"
+                fill={presenceModeActive ? "currentColor" : "none"}
+              />
+              <path
+                d="M19 10v2a7 7 0 0 1-14 0v-2"
+                stroke="currentColor"
+                strokeWidth="2"
+                fill="none"
+              />
+              <line
+                x1="12"
+                y1="19"
+                x2="12"
+                y2="23"
+                stroke="currentColor"
+                strokeWidth="2"
+              />
+              <line
+                x1="8"
+                y1="23"
+                x2="16"
+                y2="23"
+                stroke="currentColor"
+                strokeWidth="2"
+              />
+            </svg>
+            <span className="presence-toggle-text">
+              {presenceModeActive ? "Stop" : "Presence"}
+            </span>
+          </button>
           <a
             href="https://github.com/Fosowl/agenticSeek"
             target="_blank"
@@ -240,6 +285,12 @@ function App() {
         </div>
       </header>
       <main className="main">
+        {presenceModeActive && (
+          <PresenceMode
+            isActive={presenceModeActive}
+            onToggle={setPresenceModeActive}
+          />
+        )}
         <ResizableLayout initialLeftWidth={50}>
           <div className="chat-section">
             <h2>Chat Interface</h2>
