@@ -45,7 +45,8 @@ export const PresenceMode = ({ isActive, onToggle }) => {
     ];
 
     const randomTip = mockTips[Math.floor(Math.random() * mockTips.length)];
-    setTips((prev) => [randomTip, ...prev.slice(0, 4)]); // Keep last 5 tips
+    // Keep maximum 5 tips total (new tip + 4 most recent)
+    setTips((prev) => [randomTip, ...prev.slice(0, 4)]);
   }, []);
 
   // Cleanup audio resources
@@ -185,12 +186,13 @@ export const PresenceMode = ({ isActive, onToggle }) => {
 
   // Handle toggle
   const handleToggle = useCallback(() => {
+    const newRecordingState = !isRecording;
     if (isRecording) {
       stopAudioCapture();
     } else {
       startAudioCapture();
     }
-    onToggle?.(!isRecording);
+    onToggle?.(newRecordingState);
   }, [isRecording, stopAudioCapture, startAudioCapture, onToggle]);
 
   // Cleanup on unmount
